@@ -8,7 +8,8 @@ services:
     ports:
       - "3000:80"
     depends_on:
-      - postgres
+      - auth
+      - posts
 
   auth:
     build:
@@ -21,6 +22,24 @@ services:
       - postgres
     volumes:
       - uploads_data:/app/uploads
+    environment:
+      - DATABASE_URL=postgresql://admin:admin@postgres:5432/businessnet
+      - SECRET_KEY=supersecretkey
+      - ALGORITHM=HS256
+
+  posts:
+    build:
+      context: ../../MS-POSTS-PY
+      dockerfile: Dockerfile
+    container_name: bn-posts
+    ports:
+      - "8003:8003"
+    depends_on:
+      - postgres
+    environment:
+      - DATABASE_URL=postgresql://admin:admin@postgres:5432/businessnet
+      - SECRET_KEY=supersecretkey
+      - ALGORITHM=HS256
 
   postgres:
     image: postgres:15
@@ -31,9 +50,13 @@ services:
       POSTGRES_PASSWORD: admin
       POSTGRES_DB: businessnet
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - ../database:/docker-entrypoint-initdb.d
 
 volumes:
   uploads_data:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
