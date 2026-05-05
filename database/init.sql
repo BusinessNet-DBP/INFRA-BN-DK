@@ -125,45 +125,6 @@ INSERT INTO comentarios (usuario_id, publicacion_id, contenido) VALUES
 INSERT INTO likes (usuario_id, publicacion_id) VALUES (2, 1), (1, 3);
 
 INSERT INTO amistades (usuario_id, amigo_id, estado) VALUES (1, 2, 'aceptado');
-CREATE INDEX IF NOT EXISTS idx_usuarios_email        ON usuarios(email);
-CREATE INDEX IF NOT EXISTS idx_usuarios_username     ON usuarios(username);
 CREATE INDEX IF NOT EXISTS idx_publicaciones_usuario ON publicaciones(usuario_id);
 CREATE INDEX IF NOT EXISTS idx_comentarios_publicacion ON comentarios(publicacion_id);
 CREATE INDEX IF NOT EXISTS idx_likes_publicacion     ON likes(publicacion_id);
-
--- ================================================
--- DATOS DE PRUEBA
--- ================================================
-
--- Usuarios
-INSERT INTO usuarios (username, email, password_hash) VALUES
-('Anderson123', 'Anderson@gmail.com', '$2a$12$/M/yx9/PrATguDHUURWO2edIqwevphViNBnA//B8rGJW/yrxSRBqC'),
-('Luis456',     'Luis@gmail.com',     '$2b$12$wGYq9xQt6W66soRYGE.1LeGrUw2bMcYLG/xeZc9Q5H5zwzQXqjq0G')
-ON CONFLICT DO NOTHING;
-
--- Perfiles
-INSERT INTO perfiles (usuario_id, nombre, apellido, bio) VALUES
-(1, 'Juan',  'Perez', 'Hola soy Juan'),
-(2, 'Maria', 'Gomez', 'Hola soy Maria')
-ON CONFLICT DO NOTHING;
-
--- Publicaciones (con video_url incluido)
-INSERT INTO publicaciones (usuario_id, contenido, imagen_url, video_url) VALUES
-(1, 'Mi primera publicación', NULL, NULL),
-(2, 'Hola mundo!',            NULL, NULL)
-ON CONFLICT DO NOTHING;
-
--- Comentarios
-INSERT INTO comentarios (usuario_id, publicacion_id, contenido) VALUES
-(2, 1, 'Buen post!')
-ON CONFLICT DO NOTHING;
-
--- Likes
-INSERT INTO likes (usuario_id, publicacion_id) VALUES
-(2, 1)
-ON CONFLICT DO NOTHING;
-
--- Amistades
-INSERT INTO amistades (usuario_id, amigo_id, estado) VALUES
-(1, 2, 'aceptado')
-ON CONFLICT DO NOTHING;

@@ -19,7 +19,8 @@ services:
     ports:
       - "8001:8001"
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy   # ← espera a que postgres esté listo
     volumes:
       - uploads_data:/app/uploads
     environment:
@@ -35,7 +36,8 @@ services:
     ports:
       - "8003:8003"
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy   # ← igual aquí
     environment:
       - DATABASE_URL=postgresql://admin:admin@postgres:5432/businessnet
       - SECRET_KEY=supersecretkey
@@ -53,10 +55,13 @@ services:
       - "5433:5432"
     volumes:
       - ../database:/docker-entrypoint-initdb.d
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:                                    # ← agregar esto
+      test: ["CMD-SHELL", "pg_isready -U admin -d businessnet"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
   uploads_data:
-      - pgdata:/var/lib/postgresql/data
-
-volumes:
   pgdata:
